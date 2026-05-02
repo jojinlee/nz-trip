@@ -1,122 +1,61 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import HomePage from "./HomePage";
+import NZTrip from "./NZTrip";
 
-function App() {
-  const [count, setCount] = useState(0)
+const TABS = [
+  { id: "home",      emoji: "🏠", label: "Home" },
+  { id: "itinerary", emoji: "📅", label: "Itinerary" },
+];
+
+export default function App() {
+  const [tab, setTab] = useState("home");
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div style={{ position: "relative" }}>
+      {tab === "home" ? <HomePage /> : <NZTrip />}
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {/* ── Bottom navigation ── */}
+      <nav style={{
+        position: "fixed", bottom: 0,
+        left: "50%", transform: "translateX(-50%)",
+        width: "100%", maxWidth: 480,
+        background: "#fff",
+        borderTop: "1px solid #f0f0f0",
+        display: "flex",
+        boxShadow: "0 -4px 20px rgba(0,0,0,0.06)",
+        zIndex: 150,
+      }}>
+        {TABS.map(item => (
+          <button
+            key={item.id}
+            onClick={() => setTab(item.id)}
+            style={{
+              flex: 1, border: "none", background: "none",
+              padding: "10px 8px 12px",
+              display: "flex", flexDirection: "column",
+              alignItems: "center", gap: 3,
+              cursor: "pointer", fontFamily: "'Nunito', sans-serif",
+              position: "relative",
+            }}
+          >
+            {tab === item.id && (
+              <div style={{
+                position: "absolute", top: 0, left: "50%",
+                transform: "translateX(-50%)",
+                width: 40, height: 3,
+                background: "linear-gradient(135deg, #667eea, #764ba2)",
+                borderRadius: "0 0 3px 3px",
+              }} />
+            )}
+            <span style={{ fontSize: 22 }}>{item.emoji}</span>
+            <span style={{
+              fontSize: 11, fontWeight: tab === item.id ? 800 : 600,
+              color: tab === item.id ? "#667eea" : "#aaa",
+              transition: "color 0.15s",
+            }}>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
 }
-
-export default App

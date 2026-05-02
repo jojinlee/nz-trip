@@ -584,7 +584,7 @@ export default function NZTrip() {
 
         {/* FAB */}
         <button className="no-print" style={{
-          position: "fixed", bottom: 24, right: 24, width: 56, height: 56, borderRadius: "50%",
+          position: "fixed", bottom: 80, right: 24, width: 56, height: 56, borderRadius: "50%",
           background: "linear-gradient(135deg, #667eea, #764ba2)", color: "#fff", border: "none", fontSize: 28,
           boxShadow: "0 6px 20px rgba(102,126,234,0.5)", cursor: "pointer", zIndex: 100, transition: "transform 0.15s",
           display: "flex", alignItems: "center", justifyContent: "center",

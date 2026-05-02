@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import NZTrip from './NZTrip.jsx'
+import App from './App.jsx'
 
 // Shim window.storage (Claude artifact API) → localStorage
 window.storage = {
@@ -11,6 +11,6 @@ window.storage = {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <NZTrip />
+    <App />
   </StrictMode>,
 )
